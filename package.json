@@ -1,0 +1,11 @@
+{
+  "name": "planmaxxing",
+  "private": true,
+  "description": "Static dashboard: estimated monthly tasks per AI subscription plan vs. Artificial Analysis Intelligence Index.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test \"tests/*.test.js\""
+  }
+}
