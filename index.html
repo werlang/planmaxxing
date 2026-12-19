@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>planmaxxing: get the most out of your AI plan</title>
+  <meta name="description" content="How many tasks a month does your $20, $100 or $200 AI plan really buy? Subscription plans mapped by estimated monthly tasks against model intelligence." />
+  <link rel="canonical" href="https://werlang.github.io/planmaxxing/" />
+  <meta name="theme-color" content="#fafafa" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="planmaxxing" />
+  <meta property="og:url" content="https://werlang.github.io/planmaxxing/" />
+  <meta property="og:title" content="planmaxxing: get the most out of your AI plan" />
+  <meta property="og:description" content="How many tasks a month does your $20, $100 or $200 AI plan really buy? Subscription plans mapped by estimated monthly tasks against model intelligence." />
+  <meta property="og:image" content="https://werlang.github.io/planmaxxing/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Scatter plot of AI models by estimated tasks per month on a $100 plan versus Intelligence Index, with a dotted Pareto line." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/legend.css" />
+  <link rel="stylesheet" href="css/chart.css" />
+  <link rel="stylesheet" href="css/filters.css" />
+  <link rel="stylesheet" href="css/tables.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+
+      <!-- 1. Header & Top Controls -->
+      <div class="card-header">
+        <div class="title-group">
+          <p class="eyebrow">planmaxxing · <a href="https://github.com/werlang/planmaxxing">source on GitHub</a></p>
+          <div class="title-row">
+            <h1>Intelligence Index vs. Tasks per Month</h1>
+            <span id="model-count-badge" class="badge-pill">56 of 56 models</span>
+            <span id="save-status" class="save-status" aria-live="polite">Saved</span>
+          </div>
+          <p class="subtitle">
+            Artificial Analysis Intelligence Index vs. estimated monthly tasks under subscription subsidies (Monthly API Value &divide; Cost per Task)
+          </p>
+        </div>
+
+        <div class="top-controls">
+          <!-- Plan Tier Switcher -->
+          <div class="segmented" role="group" aria-label="Subscription Plan">
+            <button type="button" id="btn-plan-20" class="seg-btn" data-action="set-plan" data-value="20">
+              $20 / mo
+              <span class="seg-sub">Pro / Pro / Plus</span>
+            </button>
+            <button type="button" id="btn-plan-100" class="seg-btn active" data-action="set-plan" data-value="100">
+              $100 / mo
+              <span class="seg-sub">Max / Ultra 5x / Pro 100</span>
+            </button>
+            <button type="button" id="btn-plan-200" class="seg-btn" data-action="set-plan" data-value="200">
+              $200 / mo
+              <span class="seg-sub">Ultra / Ultra 20x / Pro 200</span>
+            </button>
+          </div>
+
+          <!-- Scale Switcher -->
+          <div class="segmented" role="group" aria-label="X-Axis Scale">
+            <button type="button" id="btn-scale-log" class="seg-btn active" data-action="set-scale" data-value="log">Log Scale</button>
+            <button type="button" id="btn-scale-linear" class="seg-btn" data-action="set-scale" data-value="linear">Linear Scale</button>
+          </div>
+
+          <button type="button" class="reset-btn" data-action="reset" title="Clear saved preferences and restore defaults">Reset Defaults</button>
+        </div>
+      </div>
+
+      <!-- Active Plan Strip -->
+      <div class="tier-strip">
+        <div>
+          <strong id="tier-title">$100/mo Tier:</strong>
+          <span id="tier-names">Claude Max · Google AI Ultra (5x) · ChatGPT Pro 100 · OpenCode Go (10x)</span>
+        </div>
+        <div>Top-right is best (higher intelligence &amp; more monthly tasks) · Unavailable models are excluded</div>
+      </div>
+
+      <!-- 2. Interactive Legend & Visual Toggles -->
+      <div class="legend-bar">
+        <div class="visual-toggles">
+          <button type="button" id="toggle-quadrant" class="toggle-chip active" data-action="toggle-option" data-value="showQuadrant">
+            <span class="swatch-quad"></span>
+            Most attractive quadrant
+          </button>
+          <button type="button" id="toggle-pareto" class="toggle-chip active" data-action="toggle-option" data-value="showPareto">
+            <span class="swatch-pareto"></span>
+            Pareto line
+          </button>
+          <button type="button" id="toggle-labels" class="toggle-chip active" data-action="toggle-option" data-value="showLabels">
+            Labels
+          </button>
+          <button type="button" id="toggle-lines" class="toggle-chip inactive" data-action="toggle-option" data-value="showFamilyLines">
+            <span class="swatch-line"></span>
+            Family lines
+          </button>
+        </div>
+
+        <div class="provider-legend">
+          <span class="legend-hint">Click to highlight:</span>
+          <button type="button" id="legend-Anthropic" class="provider-btn" data-action="toggle-highlight" data-value="Anthropic">
+            <span class="hover-hint">Click to highlight</span>
+            <span class="provider-dot" data-provider="Anthropic"></span>
+            Anthropic
+          </button>
+          <button type="button" id="legend-Google" class="provider-btn" data-action="toggle-highlight" data-value="Google">
+            <span class="hover-hint">Click to highlight</span>
+            <span class="provider-dot" data-provider="Google"></span>
+            Google
+          </button>
+          <button type="button" id="legend-OpenAI" class="provider-btn" data-action="toggle-highlight" data-value="OpenAI">
+            <span class="hover-hint">Click to highlight</span>
+            <span class="provider-dot" data-provider="OpenAI"></span>
+            OpenAI
+          </button>
+          <button type="button" id="legend-DeepSeek" class="provider-btn" data-action="toggle-highlight" data-value="DeepSeek">
+            <span class="hover-hint">Click to highlight</span>
+            <span class="provider-dot" data-provider="DeepSeek"></span>
+            DeepSeek
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Interactive SVG Scatter Plot -->
+      <div class="chart-wrapper">
+        <div id="chart-box">
+          <svg id="chart-svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Scatter plot of AI models: estimated monthly tasks against Intelligence Index. The same data is in the table below."></svg>
+          <div id="tooltip"></div>
+        </div>
+      </div>
+
+      <!-- 4. Filter Controls Panel -->
+      <div class="filters-panel">
+        <!-- Effort Level Toggles -->
+        <div>
+          <div class="filter-section-header">
+            <span class="filter-title">Effort Levels</span>
+            <span class="quick-links">
+              <button type="button" class="link-btn" data-action="set-all" data-value="on">All</button>
+              <span>/</span>
+              <button type="button" class="link-btn" data-action="set-all" data-value="off">None</button>
+            </span>
+          </div>
+          <div id="effort-pills" class="effort-pills"></div>
+        </div>
+
+        <!-- Model Families by Provider -->
+        <div>
+          <div class="filter-section-header">
+            <span class="filter-title">Model Families &amp; Per-Effort Toggles</span>
+            <span class="quick-links">
+              <button type="button" id="btn-expand-toggle" class="link-btn" data-action="toggle-expand-all">Expand All</button>
+              <span>·</span>
+              <button type="button" class="link-btn" data-action="set-all" data-value="on">Select All</button>
+              <span>/</span>
+              <button type="button" class="link-btn" data-action="set-all" data-value="off">Clear All</button>
+            </span>
+          </div>
+          <div class="families-grid">
+            <div class="family-card">
+              <div class="family-card-head">
+                <span class="family-provider-label">
+                  <span class="provider-dot" data-provider="Anthropic"></span>
+                  Anthropic
+                </span>
+                <span class="quick-links">
+                  <button type="button" class="link-btn" data-action="set-provider" data-value="Anthropic" data-enable="on">All</button>
+                  <span>/</span>
+                  <button type="button" class="link-btn" data-action="set-provider" data-value="Anthropic" data-enable="off">None</button>
+                </span>
+              </div>
+              <div id="families-Anthropic" class="family-list"></div>
+            </div>
+
+            <div class="family-card">
+              <div class="family-card-head">
+                <span class="family-provider-label">
+                  <span class="provider-dot" data-provider="Google"></span>
+                  Google
+                </span>
+                <span class="quick-links">
+                  <button type="button" class="link-btn" data-action="set-provider" data-value="Google" data-enable="on">All</button>
+                  <span>/</span>
+                  <button type="button" class="link-btn" data-action="set-provider" data-value="Google" data-enable="off">None</button>
+                </span>
+              </div>
+              <div id="families-Google" class="family-list"></div>
+            </div>
+
+            <div class="family-card">
+              <div class="family-card-head">
+                <span class="family-provider-label">
+                  <span class="provider-dot" data-provider="OpenAI"></span>
+                  OpenAI
+                </span>
+                <span class="quick-links">
+                  <button type="button" class="link-btn" data-action="set-provider" data-value="OpenAI" data-enable="on">All</button>
+                  <span>/</span>
+                  <button type="button" class="link-btn" data-action="set-provider" data-value="OpenAI" data-enable="off">None</button>
+                </span>
+              </div>
+              <div id="families-OpenAI" class="family-list"></div>
+            </div>
+
+            <div class="family-card">
+              <div class="family-card-head">
+                <span class="family-provider-label">
+                  <span class="provider-dot" data-provider="DeepSeek"></span>
+                  DeepSeek
+                </span>
+                <span class="quick-links">
+                  <button type="button" class="link-btn" data-action="set-provider" data-value="DeepSeek" data-enable="on">All</button>
+                  <span>/</span>
+                  <button type="button" class="link-btn" data-action="set-provider" data-value="DeepSeek" data-enable="off">None</button>
+                </span>
+              </div>
+              <div id="families-DeepSeek" class="family-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Collapsible Bottom Accordions -->
+      <div class="accordions">
+        <!-- Accordion 1: Full Model Data Table -->
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" data-action="toggle-accordion" data-value="table" aria-expanded="false" aria-controls="body-table">
+            <span>Full Model Data Table ($20 / $100 / $200 Plans)</span>
+            <span id="icon-table" class="accordion-icon">+</span>
+          </button>
+          <div id="body-table" class="accordion-body">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="sortable" data-action="sort" data-value="provider">Provider <span class="sort-ind" data-col="provider"></span></th>
+                    <th class="sortable" data-action="sort" data-value="name">Model <span class="sort-ind" data-col="name"></span></th>
+                    <th class="sortable" data-action="sort" data-value="effort">Effort <span class="sort-ind" data-col="effort"></span></th>
+                    <th class="sortable num" data-action="sort" data-value="index">Intelligence Index <span class="sort-ind" data-col="index"></span></th>
+                    <th class="sortable num" data-action="sort" data-value="cost">API Cost/Task <span class="sort-ind" data-col="cost"></span></th>
+                    <th class="sortable num" data-action="sort" data-value="tasks20">$20 Tasks <span class="sort-ind" data-col="tasks20"></span></th>
+                    <th class="sortable num" data-action="sort" data-value="tasks100">$100 Tasks <span class="sort-ind" data-col="tasks100"></span></th>
+                    <th class="sortable num" data-action="sort" data-value="tasks200">$200 Tasks <span class="sort-ind" data-col="tasks200"></span></th>
+                  </tr>
+                </thead>
+                <tbody id="data-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 2: Methodology & Subsidy Reference -->
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" data-action="toggle-accordion" data-value="method" aria-expanded="false" aria-controls="body-method">
+            <span>Methodology &amp; Subsidy Reference</span>
+            <span id="icon-method" class="accordion-icon">+</span>
+          </button>
+          <div id="body-method" class="accordion-body">
+            <p class="method-text">
+              Monthly task capacity is calculated from each plan's effective API value divided by the model's Artificial Analysis cost per Intelligence Index task:
+              <span class="formula-code">Tasks/Month = (Plan Price &times; Subsidy Multiplier) / API Cost per Task</span>.
+              Subsidy multipliers reflect subscription API value multiples for Anthropic, Google, OpenAI, and DeepSeek (OpenCode Go 10x). Models marked <strong>*est.</strong> inherit the subsidy multiplier of their provider's primary tier.
+            </p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Provider</th>
+                    <th>Model Family</th>
+                    <th>Subsidy Basis</th>
+                    <th class="num">$20 Plan</th>
+                    <th class="num">$100 Plan</th>
+                    <th class="num">$200 Plan</th>
+                  </tr>
+                </thead>
+                <tbody id="subsidy-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

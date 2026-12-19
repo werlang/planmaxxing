@@ -1,0 +1,22 @@
+@media (max-width: 1024px) {
+  .families-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .families-grid {
+    grid-template-columns: 1fr;
+  }
+  .card-header, .tier-strip, .legend-bar, .filters-panel, .accordion-trigger, .accordion-body {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .chart-wrapper {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .seg-sub {
+    display: none;
+  }
+}

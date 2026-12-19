@@ -1,0 +1,136 @@
+/* Chart Area */
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  padding: 6px 18px 16px;
+}
+
+#chart-box {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+#chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.data-point {
+  cursor: pointer;
+  transition: r 120ms ease, opacity 150ms ease;
+}
+
+/* Tooltip inside chart container */
+#tooltip {
+  position: absolute;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  border: 1px solid rgba(71, 85, 105, 0.65);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  width: 274px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+  font-size: 0.75rem;
+  transition: opacity 100ms ease;
+}
+
+.tt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.tt-title {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: #ffffff;
+}
+
+.tt-sub {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.tt-effort {
+  background: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+
+.tt-label {
+  color: #94a3b8;
+}
+
+.tt-val {
+  font-weight: 600;
+  color: #f1f5f9;
+  text-align: right;
+}
+
+.tt-val.green {
+  color: #4ade80;
+}
+
+.tt-divider {
+  height: 1px;
+  background: rgba(148, 163, 184, 0.2);
+  margin: 7px 0;
+}
+
+.tt-plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tt-plan-box {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 5px;
+  padding: 5px 6px;
+  text-align: center;
+}
+
+.tt-plan-box.active {
+  background: rgba(79, 70, 229, 0.35);
+  border: 1px solid rgba(129, 140, 248, 0.65);
+}
+
+.tt-plan-lbl {
+  font-size: 0.64rem;
+  color: #94a3b8;
+  display: block;
+}
+
+.tt-plan-num {
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 0.76rem;
+}

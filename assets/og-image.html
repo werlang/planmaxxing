@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Source for og-image.png. Serve the repo root, open this page at a
+     1200x630 viewport and save a screenshot as assets/og-image.png. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>planmaxxing share card</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/chart.css" />
+  <style>
+    body { width: 1200px; height: 630px; padding: 24px 40px 0; overflow: hidden; }
+    h1 { font: 700 46px/1.1 Georgia, "Times New Roman", serif; letter-spacing: -0.02em; }
+    p { font-size: 21px; color: var(--text-muted); margin: 4px 0 12px; }
+    #chart-box { width: 900px; margin: 0 auto; }
+    #tooltip { display: none; }
+  </style>
+</head>
+<body>
+  <h1>planmaxxing</h1>
+  <p>How many tasks a month does your AI plan really buy?</p>
+  <div id="chart-box">
+    <svg id="chart-svg" viewBox="0 0 1000 540"></svg>
+    <div id="tooltip"></div>
+  </div>
+  <script type="module">
+    import { renderChart } from '../js/chart.js';
+    renderChart();
+  </script>
+</body>
+</html>
