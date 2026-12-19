@@ -10,7 +10,8 @@
 
 - **Right is more tasks** per month on the selected plan.
 - **Higher is smarter**, by the Artificial Analysis Intelligence Index.
-- **The dotted line is the Pareto frontier**: no other visible model gives both more tasks and more intelligence.
+- **Solid lines** join the effort levels of one model.
+- **The dotted line is the Pareto frontier**, off by default: no other visible model gives both more tasks and more intelligence.
 
 ```
 tasks per month = plan price × subsidy multiplier ÷ API cost per task
@@ -18,7 +19,7 @@ tasks per month = plan price × subsidy multiplier ÷ API cost per task
 
 The subsidy multiplier is how many dollars of API usage one dollar of subscription gets you.
 
-The page opens with every model at `high` effort, one point each. Turn on other effort levels below the chart.
+The page opens with one flagship per provider (Claude Opus 5.5, Gemini 4 Neon, GPT-6.3 Astra and DeepSeek V4.1 Flash) at every effort level. Turn on the other models below the chart.
 
 ## Data
 
