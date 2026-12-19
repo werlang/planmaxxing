@@ -1,6 +1,6 @@
 // UI state: defaults, validation of saved preferences, and derived model lists.
 
-import { ALL_FAMILIES, DEFAULT_EFFORT, MODELS, PLANS, PROVIDERS, VALID_FAMILIES, VALID_MODEL_KEYS } from './data.js';
+import { ALL_FAMILIES, DEFAULT_FAMILIES, MODELS, PLANS, PROVIDERS, VALID_FAMILIES, VALID_MODEL_KEYS } from './data.js';
 import { safeStorage } from './storage.js';
 
 export const STORAGE_KEY = 'planmaxxing.state.v1';
@@ -12,11 +12,11 @@ export function getDefaultState() {
     plan: 100,
     scale: 'log',
     showQuadrant: true,
-    showPareto: true,
+    showPareto: false,
     showLabels: true,
-    showFamilyLines: false,
+    showFamilyLines: true,
     highlightedProvider: null,
-    activeModelEfforts: new Set(MODELS.filter((m) => m.effort === DEFAULT_EFFORT).map((m) => m.key)),
+    activeModelEfforts: new Set(MODELS.filter((m) => DEFAULT_FAMILIES.includes(m.family)).map((m) => m.key)),
     expandedFamilies: new Set(),
     sortCol: 'index',
     sortDir: 'desc',

@@ -1,17 +1,29 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { actions } from '../js/actions.js';
-import { ALL_FAMILIES, MODELS } from '../js/data.js';
+import { MODELS } from '../js/data.js';
 import { getDefaultState, getPlottableModels, getSharedEffort, loadState, resetState, sanitizeState, saveState, serializeState, state, STORAGE_KEY } from '../js/state.js';
 import { safeStorage } from '../js/storage.js';
 
 // Node has no window, so these also cover the in-memory storage fallback.
 beforeEach(resetState);
 
-test('the first visit shows every family once, at the same effort', () => {
-  const points = getPlottableModels();
-  assert.deepEqual(points.map((m) => m.family).sort(), [...ALL_FAMILIES].sort());
-  assert.equal(getSharedEffort(points), 'high');
+test('the first visit shows the four flagships at every effort', () => {
+  const families = ['Claude Opus 5.5', 'Gemini 4 Neon', 'GPT-6.3 Astra', 'DeepSeek V4.1 Flash 1214'];
+  const expected = MODELS.filter((m) => families.includes(m.family)).map((m) => m.key);
+  assert.deepEqual(getPlottableModels().map((m) => m.key), expected);
+  assert.equal(new Set(getPlottableModels().map((m) => m.family)).size, 4);
+  assert.equal(state.plan, 100);
+  assert.equal(state.scale, 'log');
+  assert.equal(state.showPareto, false);
+  assert.equal(state.showFamilyLines, true);
+});
+
+test('a shared effort is reported only when all models have it', () => {
+  actions['set-all']({ value: 'off' });
+  assert.equal(getSharedEffort(getPlottableModels()), null);
+  actions['toggle-effort']({ value: 'high' });
+  assert.equal(getSharedEffort(getPlottableModels()), 'high');
   actions['toggle-effort']({ value: 'low' });
   assert.equal(getSharedEffort(getPlottableModels()), null);
 });
@@ -53,7 +65,8 @@ test('models a plan does not offer are not plotted', () => {
 test('a partly enabled family turns fully on, then fully off', () => {
   const family = 'Claude Opus 5.5';
   const active = () => MODELS.filter((m) => m.family === family && state.activeModelEfforts.has(m.key)).length;
-  assert.equal(active(), 1);
+  actions['toggle-model']({ value: `${family}::low` });
+  assert.equal(active(), 4);
   actions['toggle-family']({ value: family });
   assert.equal(active(), 5);
   actions['toggle-family']({ value: family });

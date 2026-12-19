@@ -18,11 +18,10 @@ export const PLAN_TIER_LABELS = {
   200: 'Claude Ultra · Google AI Ultra (20x) · ChatGPT Pro 200 · OpenCode Go (10x)',
 };
 
-export const EFFORT_ORDER = ['non-reasoning', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
+export const EFFORT_ORDER = ['low', 'medium', 'high', 'xhigh', 'max'];
 
-// The only effort shown on a first visit. Every family has it, so the chart
-// opens with one comparable point per family.
-export const DEFAULT_EFFORT = 'high';
+// Shown on a first visit, at every effort level: one flagship per provider.
+export const DEFAULT_FAMILIES = ['Claude Opus 5.5', 'Gemini 4 Neon', 'GPT-6.3 Astra', 'DeepSeek V4.1 Flash 1214'];
 
 export const FAMILY_SUBSIDIES = {
   'Claude Opus 5.5': {
@@ -125,13 +124,12 @@ export const RAW_MODELS = [
   { provider: 'Anthropic', family: 'Claude Haiku 5.5', effort: 'xhigh', cost: 1.33, index: 31.2 },
   { provider: 'Anthropic', family: 'Claude Haiku 5.5', effort: 'max', cost: 2.28, index: 34.1 },
 
-  // Google (12)
+  // Google (11)
   { provider: 'Google', family: 'Gemini 4 Neon', effort: 'low', cost: 1.02, index: 38.8 },
   { provider: 'Google', family: 'Gemini 4 Neon', effort: 'medium', cost: 2.18, index: 50.5 },
   { provider: 'Google', family: 'Gemini 4 Neon', effort: 'high', cost: 4.38, index: 57.0 },
   { provider: 'Google', family: 'Gemini 4 Neon', effort: 'xhigh', cost: 7.50, index: 59.2 },
 
-  { provider: 'Google', family: 'Gemini Helium', effort: 'minimal', cost: 0.15, index: 20.9 },
   { provider: 'Google', family: 'Gemini Helium', effort: 'low', cost: 0.21, index: 25.1 },
   { provider: 'Google', family: 'Gemini Helium', effort: 'medium', cost: 0.91, index: 40.0 },
   { provider: 'Google', family: 'Gemini Helium', effort: 'high', cost: 2.28, index: 49.9 },
@@ -141,7 +139,7 @@ export const RAW_MODELS = [
   { provider: 'Google', family: 'Gemini 4 Carbon', effort: 'medium', cost: 7.53, index: 53.4 },
   { provider: 'Google', family: 'Gemini 4 Carbon', effort: 'high', cost: 8.80, index: 55.1 },
 
-  // OpenAI (22)
+  // OpenAI (20)
   { provider: 'OpenAI', family: 'GPT-6.3 Astra', effort: 'low', cost: 0.41, index: 38.7 },
   { provider: 'OpenAI', family: 'GPT-6.3 Astra', effort: 'medium', cost: 1.21, index: 53.8 },
   { provider: 'OpenAI', family: 'GPT-6.3 Astra', effort: 'high', cost: 2.41, index: 57.7 },
@@ -156,7 +154,6 @@ export const RAW_MODELS = [
 
   { provider: 'OpenAI', family: 'GPT-6.1 Terra', effort: 'low', cost: 0.078, index: 25.1 },
   { provider: 'OpenAI', family: 'GPT-6.1 Terra', effort: 'medium', cost: 0.203, index: 33.7 },
-  { provider: 'OpenAI', family: 'GPT-6.1 Terra', effort: 'non-reasoning', cost: 0.268, index: 28.2 },
   { provider: 'OpenAI', family: 'GPT-6.1 Terra', effort: 'high', cost: 0.312, index: 38.0 },
   { provider: 'OpenAI', family: 'GPT-6.1 Terra', effort: 'xhigh', cost: 0.458, index: 41.1 },
   { provider: 'OpenAI', family: 'GPT-6.1 Terra', effort: 'max', cost: 1.08, index: 47.1 },
@@ -164,7 +161,6 @@ export const RAW_MODELS = [
   { provider: 'OpenAI', family: 'GPT-6 Luna', effort: 'low', cost: 0.0049, index: 8.9 },
   { provider: 'OpenAI', family: 'GPT-6 Luna', effort: 'medium', cost: 0.052, index: 16.3 },
   { provider: 'OpenAI', family: 'GPT-6 Luna', effort: 'high', cost: 0.105, index: 18.8 },
-  { provider: 'OpenAI', family: 'GPT-6 Luna', effort: 'non-reasoning', cost: 0.16, index: 9.0 },
   { provider: 'OpenAI', family: 'GPT-6 Luna', effort: 'xhigh', cost: 0.16, index: 20.6 },
   { provider: 'OpenAI', family: 'GPT-6 Luna', effort: 'max', cost: 0.27, index: 24.4 },
 
