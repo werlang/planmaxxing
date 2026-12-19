@@ -1,7 +1,7 @@
 // Header controls, chart toggles, provider legend, accordions and save badge.
 
 import { MODELS, PLAN_TIER_LABELS, PLANS, PROVIDERS } from './data.js';
-import { state } from './state.js';
+import { getSharedEffort, state } from './state.js';
 
 const OPTION_BUTTONS = {
   showQuadrant: 'toggle-quadrant',
@@ -44,8 +44,9 @@ export function renderControls() {
   });
 }
 
-export function renderModelCount(count) {
-  document.getElementById('model-count-badge').textContent = `${count} of ${MODELS.length} models`;
+export function renderModelCount(points) {
+  const effort = getSharedEffort(points);
+  document.getElementById('model-count-badge').textContent = `${points.length} of ${MODELS.length} models${effort ? ` · ${effort} effort` : ''}`;
 }
 
 export function flashSaveStatus(label = 'Saved') {

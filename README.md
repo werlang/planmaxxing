@@ -18,6 +18,8 @@ tasks per month = plan price × subsidy multiplier ÷ API cost per task
 
 The subsidy multiplier is how many dollars of API usage one dollar of subscription gets you.
 
+The page opens with every model at `high` effort, one point each. Turn on other effort levels below the chart.
+
 ## Data
 
 The numbers are a fixed snapshot in [`js/data.js`](js/data.js); the page fetches nothing live. Scores and costs per task are attributed to Artificial Analysis, and multipliers mostly to SemiAnalysis. Multipliers marked `*est.` are estimates derived from another model by the same provider. Treat the results as estimates, not plan guarantees.

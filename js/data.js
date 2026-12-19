@@ -20,6 +20,10 @@ export const PLAN_TIER_LABELS = {
 
 export const EFFORT_ORDER = ['non-reasoning', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
 
+// The only effort shown on a first visit. Every family has it, so the chart
+// opens with one comparable point per family.
+export const DEFAULT_EFFORT = 'high';
+
 export const FAMILY_SUBSIDIES = {
   'Claude Opus 5.5': {
     provider: 'Anthropic',

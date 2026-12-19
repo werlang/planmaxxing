@@ -1,6 +1,6 @@
 // UI state: defaults, validation of saved preferences, and derived model lists.
 
-import { ALL_FAMILIES, MODELS, PLANS, PROVIDERS, VALID_FAMILIES, VALID_MODEL_KEYS } from './data.js';
+import { ALL_FAMILIES, DEFAULT_EFFORT, MODELS, PLANS, PROVIDERS, VALID_FAMILIES, VALID_MODEL_KEYS } from './data.js';
 import { safeStorage } from './storage.js';
 
 export const STORAGE_KEY = 'planmaxxing.state.v1';
@@ -16,7 +16,7 @@ export function getDefaultState() {
     showLabels: true,
     showFamilyLines: false,
     highlightedProvider: null,
-    activeModelEfforts: new Set(MODELS.map((m) => m.key)),
+    activeModelEfforts: new Set(MODELS.filter((m) => m.effort === DEFAULT_EFFORT).map((m) => m.key)),
     expandedFamilies: new Set(),
     sortCol: 'index',
     sortDir: 'desc',
@@ -97,6 +97,12 @@ export const allFamiliesExpanded = () => state.expandedFamilies.size === ALL_FAM
 
 export function getEnabledModels() {
   return MODELS.filter((m) => state.activeModelEfforts.has(m.key));
+}
+
+/** The effort level all these models share, or null when they differ. */
+export function getSharedEffort(models) {
+  const efforts = new Set(models.map((m) => m.effort));
+  return efforts.size === 1 ? [...efforts][0] : null;
 }
 
 /** Enabled models the selected plan offers, with `tasks` set for that plan. */

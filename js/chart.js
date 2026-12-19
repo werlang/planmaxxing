@@ -3,7 +3,7 @@
 import { ALL_FAMILIES, FAMILY_SUBSIDIES, PROVIDER_COLORS } from './data.js';
 import { fmtTick } from './format.js';
 import { computePareto, createScales } from './scales.js';
-import { getPlottableModels, state } from './state.js';
+import { getPlottableModels, getSharedEffort, state } from './state.js';
 import { hideTooltip, moveTooltip, showTooltip } from './tooltip.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -125,9 +125,9 @@ function drawPareto(svg, points, scales) {
   });
 }
 
-/** Find the first offset where a label fits the plot and touches no other label. */
-function placeLabel(point, placed) {
-  const w = point.name.length * 5.6 + 6;
+/** Find the first offset where a label fits the plot and covers no point or other label. */
+function placeLabel(point, text, placed) {
+  const w = text.length * 5.6 + 6;
   const h = 12;
   for (const { dx, dy, anchor } of LABEL_OFFSETS) {
     const tx = point.cx + dx;
@@ -141,14 +141,33 @@ function placeLabel(point, placed) {
   return null;
 }
 
+/** Small boxes along the frontier, so labels can steer clear of the line. */
+function frontierBoxes(points) {
+  const frontier = computePareto(points);
+  return frontier.slice(1).flatMap((b, i) => {
+    const a = frontier[i];
+    const steps = Math.ceil(Math.hypot(b.cx - a.cx, b.cy - a.cy) / 4);
+    return Array.from({ length: steps }, (_, n) => ({
+      x: a.cx + ((b.cx - a.cx) * n) / steps - 2,
+      y: a.cy + ((b.cy - a.cy) * n) / steps - 2,
+      w: 4,
+      h: 4,
+    }));
+  });
+}
+
 function drawLabels(svg, points) {
   const group = add(svg, 'g');
-  const placed = [];
+  const placed = points.filter((p) => !p.dimmed).map((p) => ({ x: p.cx - 6, y: p.cy - 6, w: 12, h: 12 }));
+  const line = state.showPareto ? frontierBoxes(points) : [];
+  // The badge already names a shared effort, so labels need not repeat it.
+  const sharedEffort = getSharedEffort(points);
   points
     .filter((p) => !p.dimmed)
     .sort((a, b) => b.index - a.index)
     .forEach((p) => {
-      const spot = placeLabel(p, placed);
+      const text = sharedEffort ? p.family : p.name;
+      const spot = placeLabel(p, text, [...placed, ...line]) ?? placeLabel(p, text, placed);
       if (!spot) return;
       placed.push(spot.box);
       add(group, 'text', {
@@ -159,7 +178,7 @@ function drawLabels(svg, points) {
         'font-size': 10.2,
         'font-weight': 500,
         'pointer-events': 'none',
-      }, p.name);
+      }, text);
     });
 }
 
@@ -190,7 +209,7 @@ function drawPoints(svg, points) {
   });
 }
 
-/** Redraw the whole chart and return how many models it plotted. */
+/** Redraw the whole chart and return the models it plotted. */
 export function renderChart() {
   const svg = document.getElementById('chart-svg');
   svg.replaceChildren();
@@ -199,7 +218,7 @@ export function renderChart() {
   const points = getPlottableModels();
   if (points.length === 0) {
     drawEmptyState(svg);
-    return 0;
+    return points;
   }
 
   const scales = createScales(points, state.scale, PLOT);
@@ -214,5 +233,5 @@ export function renderChart() {
   if (state.showPareto) drawPareto(svg, points, scales);
   if (state.showLabels) drawLabels(svg, mapped);
   drawPoints(svg, mapped);
-  return points.length;
+  return points;
 }
