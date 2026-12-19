@@ -96,9 +96,12 @@ function drawAxes(svg) {
   }, 'planmaxxing · scores: Artificial Analysis');
 }
 
+const familyPath = (points, fam) =>
+  points.filter((p) => p.family === fam).sort((a, b) => a.tasks - b.tasks);
+
 function drawFamilyLines(svg, points, scales) {
   ALL_FAMILIES.forEach((fam) => {
-    const famPoints = points.filter((p) => p.family === fam).sort((a, b) => a.tasks - b.tasks);
+    const famPoints = familyPath(points, fam);
     if (famPoints.length < 2) return;
     const { provider } = FAMILY_SUBSIDIES[fam];
     add(svg, 'polyline', {
@@ -141,11 +144,10 @@ function placeLabel(point, text, placed) {
   return null;
 }
 
-/** Small boxes along the frontier, so labels can steer clear of the line. */
-function frontierBoxes(points) {
-  const frontier = computePareto(points);
-  return frontier.slice(1).flatMap((b, i) => {
-    const a = frontier[i];
+/** Small boxes along a line through these points, so labels can steer clear of it. */
+function lineBoxes(path) {
+  return path.slice(1).flatMap((b, i) => {
+    const a = path[i];
     const steps = Math.ceil(Math.hypot(b.cx - a.cx, b.cy - a.cy) / 4);
     return Array.from({ length: steps }, (_, n) => ({
       x: a.cx + ((b.cx - a.cx) * n) / steps - 2,
@@ -159,7 +161,9 @@ function frontierBoxes(points) {
 function drawLabels(svg, points) {
   const group = add(svg, 'g');
   const placed = points.filter((p) => !p.dimmed).map((p) => ({ x: p.cx - 6, y: p.cy - 6, w: 12, h: 12 }));
-  const line = state.showPareto ? frontierBoxes(points) : [];
+  const lines = [];
+  if (state.showPareto) lines.push(...lineBoxes(computePareto(points)));
+  if (state.showFamilyLines) ALL_FAMILIES.forEach((fam) => lines.push(...lineBoxes(familyPath(points, fam))));
   // The badge already names a shared effort, so labels need not repeat it.
   const sharedEffort = getSharedEffort(points);
   points
@@ -167,7 +171,7 @@ function drawLabels(svg, points) {
     .sort((a, b) => b.index - a.index)
     .forEach((p) => {
       const text = sharedEffort ? p.family : p.name;
-      const spot = placeLabel(p, text, [...placed, ...line]) ?? placeLabel(p, text, placed);
+      const spot = placeLabel(p, text, [...placed, ...lines]) ?? placeLabel(p, text, placed);
       if (!spot) return;
       placed.push(spot.box);
       add(group, 'text', {
