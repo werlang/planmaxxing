@@ -17,8 +17,8 @@ test('model keys are unique and every family has models', () => {
 });
 
 test('tasks per month is plan price times multiplier over cost per task', () => {
-  const opus = MODELS.find((m) => m.key === 'Claude Opus 5.5::high');
-  assert.ok(Math.abs(opus.tasks100 - (100 * 57.3) / 4.16) < 1e-9);
+  const opus = MODELS.find((m) => m.key === 'Claude Opus 5.6::high');
+  assert.ok(Math.abs(opus.tasks100 - (100 * 57.3) / 2.12) < 1e-9);
 });
 
 test('a plan without a multiplier yields null, never zero', () => {

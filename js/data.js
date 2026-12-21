@@ -30,12 +30,6 @@ export const FAMILY_SUBSIDIES = {
     est: true,
     plans: { 20: 58.9, 100: 57.3, 200: 58.6 },
   },
-  'Claude Opus 5.5': {
-    provider: 'Anthropic',
-    basis: 'Direct (SemiAnalysis)',
-    est: false,
-    plans: { 20: 58.9, 100: 57.3, 200: 58.6 },
-  },
   'Claude Fable 5.2': {
     provider: 'Anthropic',
     basis: 'Direct (SemiAnalysis)',
@@ -46,12 +40,6 @@ export const FAMILY_SUBSIDIES = {
     provider: 'Anthropic',
     basis: 'Estimated from Sonnet 5.5 *est.',
     est: true,
-    plans: { 20: 41.9, 100: 42.1, 200: 42.7 },
-  },
-  'Claude Sonnet 5.5': {
-    provider: 'Anthropic',
-    basis: 'Direct (SemiAnalysis)',
-    est: false,
     plans: { 20: 41.9, 100: 42.1, 200: 42.7 },
   },
   'Claude Haiku 5.5': {
@@ -111,18 +99,12 @@ export const FAMILY_SUBSIDIES = {
 };
 
 export const RAW_MODELS = [
-  // Anthropic (30)
+  // Anthropic (20)
   { provider: 'Anthropic', family: 'Claude Opus 5.6', effort: 'low', cost: 1.42, index: 58.7 },
   { provider: 'Anthropic', family: 'Claude Opus 5.6', effort: 'medium', cost: 1.58, index: 58.9 },
   { provider: 'Anthropic', family: 'Claude Opus 5.6', effort: 'high', cost: 2.12, index: 61.2 },
   { provider: 'Anthropic', family: 'Claude Opus 5.6', effort: 'xhigh', cost: 3.35, index: 62.0 },
   { provider: 'Anthropic', family: 'Claude Opus 5.6', effort: 'max', cost: 11.37, index: 64.8 },
-
-  { provider: 'Anthropic', family: 'Claude Opus 5.5', effort: 'low', cost: 1.18, index: 31.8 },
-  { provider: 'Anthropic', family: 'Claude Opus 5.5', effort: 'medium', cost: 2.92, index: 44.8 },
-  { provider: 'Anthropic', family: 'Claude Opus 5.5', effort: 'high', cost: 4.16, index: 47.7 },
-  { provider: 'Anthropic', family: 'Claude Opus 5.5', effort: 'xhigh', cost: 7.35, index: 53.6 },
-  { provider: 'Anthropic', family: 'Claude Opus 5.5', effort: 'max', cost: 12.2, index: 55.2 },
 
   { provider: 'Anthropic', family: 'Claude Fable 5.2', effort: 'low', cost: 3.73, index: 50.7 },
   { provider: 'Anthropic', family: 'Claude Fable 5.2', effort: 'medium', cost: 4.60, index: 53.5 },
@@ -135,12 +117,6 @@ export const RAW_MODELS = [
   { provider: 'Anthropic', family: 'Claude Sonnet 5.6', effort: 'high', cost: 1.40, index: 54.2 },
   { provider: 'Anthropic', family: 'Claude Sonnet 5.6', effort: 'xhigh', cost: 2.80, index: 57.4 },
   { provider: 'Anthropic', family: 'Claude Sonnet 5.6', effort: 'max', cost: 7.82, index: 59.1 },
-
-  { provider: 'Anthropic', family: 'Claude Sonnet 5.5', effort: 'low', cost: 0.63, index: 23.1 },
-  { provider: 'Anthropic', family: 'Claude Sonnet 5.5', effort: 'medium', cost: 0.94, index: 27.9 },
-  { provider: 'Anthropic', family: 'Claude Sonnet 5.5', effort: 'high', cost: 1.97, index: 37.7 },
-  { provider: 'Anthropic', family: 'Claude Sonnet 5.5', effort: 'xhigh', cost: 4.95, index: 46.4 },
-  { provider: 'Anthropic', family: 'Claude Sonnet 5.5', effort: 'max', cost: 12.2, index: 52.0 },
 
   { provider: 'Anthropic', family: 'Claude Haiku 5.5', effort: 'low', cost: 0.185, index: 17.2 },
   { provider: 'Anthropic', family: 'Claude Haiku 5.5', effort: 'medium', cost: 0.465, index: 22.1 },
