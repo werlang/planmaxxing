@@ -21,9 +21,15 @@ export const PLAN_TIER_LABELS = {
 export const EFFORT_ORDER = ['low', 'medium', 'high', 'xhigh', 'max'];
 
 // Shown on a first visit, at every effort level: one flagship per provider.
-export const DEFAULT_FAMILIES = ['Claude Opus 5.5', 'Gemini 4 Neon', 'GPT-6.3 Astra', 'DeepSeek V4.1 Flash 1214'];
+export const DEFAULT_FAMILIES = ['Claude Opus 5.6', 'Gemini 4 Neon', 'GPT-6.3 Astra', 'DeepSeek V4.1 Flash 1214'];
 
 export const FAMILY_SUBSIDIES = {
+  'Claude Opus 5.6': {
+    provider: 'Anthropic',
+    basis: 'Estimated from Opus 5.5 *est.',
+    est: true,
+    plans: { 20: 58.9, 100: 57.3, 200: 58.6 },
+  },
   'Claude Opus 5.5': {
     provider: 'Anthropic',
     basis: 'Direct (SemiAnalysis)',
@@ -35,6 +41,12 @@ export const FAMILY_SUBSIDIES = {
     basis: 'Direct (SemiAnalysis)',
     est: false,
     plans: { 20: null, 100: 12.3, 200: 12.3 },
+  },
+  'Claude Sonnet 5.6': {
+    provider: 'Anthropic',
+    basis: 'Estimated from Sonnet 5.5 *est.',
+    est: true,
+    plans: { 20: 41.9, 100: 42.1, 200: 42.7 },
   },
   'Claude Sonnet 5.5': {
     provider: 'Anthropic',
@@ -99,7 +111,13 @@ export const FAMILY_SUBSIDIES = {
 };
 
 export const RAW_MODELS = [
-  // Anthropic (20)
+  // Anthropic (30)
+  { provider: 'Anthropic', family: 'Claude Opus 5.6', effort: 'low', cost: 1.42, index: 58.7 },
+  { provider: 'Anthropic', family: 'Claude Opus 5.6', effort: 'medium', cost: 1.58, index: 58.9 },
+  { provider: 'Anthropic', family: 'Claude Opus 5.6', effort: 'high', cost: 2.12, index: 61.2 },
+  { provider: 'Anthropic', family: 'Claude Opus 5.6', effort: 'xhigh', cost: 3.35, index: 62.0 },
+  { provider: 'Anthropic', family: 'Claude Opus 5.6', effort: 'max', cost: 11.37, index: 64.8 },
+
   { provider: 'Anthropic', family: 'Claude Opus 5.5', effort: 'low', cost: 1.18, index: 31.8 },
   { provider: 'Anthropic', family: 'Claude Opus 5.5', effort: 'medium', cost: 2.92, index: 44.8 },
   { provider: 'Anthropic', family: 'Claude Opus 5.5', effort: 'high', cost: 4.16, index: 47.7 },
@@ -111,6 +129,12 @@ export const RAW_MODELS = [
   { provider: 'Anthropic', family: 'Claude Fable 5.2', effort: 'high', cost: 11.0, index: 58.1 },
   { provider: 'Anthropic', family: 'Claude Fable 5.2', effort: 'xhigh', cost: 18.3, index: 59.0 },
   { provider: 'Anthropic', family: 'Claude Fable 5.2', effort: 'max', cost: 32.5, index: 61.6 },
+
+  { provider: 'Anthropic', family: 'Claude Sonnet 5.6', effort: 'low', cost: 0.55, index: 45.9 },
+  { provider: 'Anthropic', family: 'Claude Sonnet 5.6', effort: 'medium', cost: 0.73, index: 49.1 },
+  { provider: 'Anthropic', family: 'Claude Sonnet 5.6', effort: 'high', cost: 1.40, index: 54.2 },
+  { provider: 'Anthropic', family: 'Claude Sonnet 5.6', effort: 'xhigh', cost: 2.80, index: 57.4 },
+  { provider: 'Anthropic', family: 'Claude Sonnet 5.6', effort: 'max', cost: 7.82, index: 59.1 },
 
   { provider: 'Anthropic', family: 'Claude Sonnet 5.5', effort: 'low', cost: 0.63, index: 23.1 },
   { provider: 'Anthropic', family: 'Claude Sonnet 5.5', effort: 'medium', cost: 0.94, index: 27.9 },

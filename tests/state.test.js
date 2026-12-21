@@ -9,7 +9,7 @@ import { safeStorage } from '../js/storage.js';
 beforeEach(resetState);
 
 test('the first visit shows the four flagships at every effort', () => {
-  const families = ['Claude Opus 5.5', 'Gemini 4 Neon', 'GPT-6.3 Astra', 'DeepSeek V4.1 Flash 1214'];
+  const families = ['Claude Opus 5.6', 'Gemini 4 Neon', 'GPT-6.3 Astra', 'DeepSeek V4.1 Flash 1214'];
   const expected = MODELS.filter((m) => families.includes(m.family)).map((m) => m.key);
   assert.deepEqual(getPlottableModels().map((m) => m.key), expected);
   assert.equal(new Set(getPlottableModels().map((m) => m.family)).size, 4);
@@ -63,7 +63,7 @@ test('models a plan does not offer are not plotted', () => {
 });
 
 test('a partly enabled family turns fully on, then fully off', () => {
-  const family = 'Claude Opus 5.5';
+  const family = 'Claude Opus 5.6';
   const active = () => MODELS.filter((m) => m.family === family && state.activeModelEfforts.has(m.key)).length;
   actions['toggle-model']({ value: `${family}::low` });
   assert.equal(active(), 4);

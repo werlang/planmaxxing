@@ -19,7 +19,7 @@ tasks per month = plan price × subsidy multiplier ÷ API cost per task
 
 The subsidy multiplier is how many dollars of API usage one dollar of subscription gets you.
 
-The page opens with one flagship per provider (Claude Opus 5.5, Gemini 4 Neon, GPT-6.3 Astra and DeepSeek V4.1 Flash) at every effort level. Turn on the other models below the chart.
+The page opens with one flagship per provider (Claude Opus 5.6, Gemini 4 Neon, GPT-6.3 Astra and DeepSeek V4.1 Flash) at every effort level. Turn on the other models below the chart.
 
 ## Data
 
